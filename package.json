@@ -1,0 +1,27 @@
+{
+  "name": "sample-contract",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compile": "node scripts/compile.js",
+    "test": "npm run compile && node --test",
+    "deploy": "npm run compile && node --env-file=.env scripts/deploy.js",
+    "deploy:diamond": "npm run compile && node --env-file=.env scripts/deploy-diamond.js",
+    "store": "node --env-file=.env scripts/store.js",
+    "increment": "node --env-file=.env scripts/increment.js",
+    "events": "node --env-file=.env scripts/events.js",
+    "evm-version": "node --env-file=.env scripts/evm-version.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.4.0",
+    "ethers": "6.15.0"
+  },
+  "devDependencies": {
+    "hardhat": "^3.25.0",
+    "solc": "0.8.30"
+  }
+}

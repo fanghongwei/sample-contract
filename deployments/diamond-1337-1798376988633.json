@@ -1,0 +1,37 @@
+{
+  "chainId": 1337,
+  "deployer": "0x05c324Cb0d3c81167aE8f1043675865cCCF73846",
+  "complete": true,
+  "contracts": {
+    "StoreDiamond": "0xAAdC6553d39d4bf61a9886E532248CB783Bc9e3d",
+    "StoreFacet": "0xa5a021aA077281b461B27296Bdc5ba83946833bC",
+    "IncrementFacet": "0x73e025E79510CC9Bb4836Beabd6951BEDA3D72B5"
+  },
+  "transactions": [
+    {
+      "label": "StoreDiamond",
+      "hash": "0x5d48d885c9f13e36eace21e403791644fd8abb227b4eaf0436e73290671a8e98",
+      "blockNumber": 60
+    },
+    {
+      "label": "StoreFacet",
+      "hash": "0xba3bc9ba338244ff8d6cdf7c076fe019d5f0828d5d6af3fb56286d7b1d71157a",
+      "blockNumber": 61
+    },
+    {
+      "label": "IncrementFacet",
+      "hash": "0x7db0e6027203cc3a69cefd993160c4b4d5644990c182f62bbdbbcc54b91de688",
+      "blockNumber": 62
+    },
+    {
+      "label": "Register 0xa5a021aA077281b461B27296Bdc5ba83946833bC",
+      "hash": "0x30ff01205ce142c894f5f327dc7ccbb281c6eb93eebb179e1d3d13612b96b4c0",
+      "blockNumber": 63
+    },
+    {
+      "label": "Register 0x73e025E79510CC9Bb4836Beabd6951BEDA3D72B5",
+      "hash": "0xb7e7c53f57632bc20e645d85d9dc6c2035ebfd78d5cacd0ff6d8b61b7237b27e",
+      "blockNumber": 64
+    }
+  ]
+}
