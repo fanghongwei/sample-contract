@@ -58,6 +58,44 @@ test('diamond routes facets, shares storage, and preserves state across upgrades
     assert.equal(await diamond.facetAddress(incrementSelector), ZeroAddress);
     await assert.rejects(counter.increment.staticCall());
     assert.equal(await store.retrieve(), MaxUint256);
+
+    // Add EmployeeFacet to the SAME diamond without affecting LibStore state.
+    const employeeFacet = await deploy('EmployeeFacet');
+    const employeeSelectors = ['setEmployee', 'getEmployee', 'removeEmployee', 'employeeCount']
+      .map((name) => employeeFacet.interface.getFunction(name).selector);
+    await (await diamond.setFacet(await employeeFacet.getAddress(), employeeSelectors)).wait();
+
+    const employees = new Contract(await diamond.getAddress(), artifact('EmployeeFacet').abi, user);
+    assert.equal(await employees.employeeCount(), 0n);
+
+    const setReceipt = await (await employees.setEmployee(1, 'Alice', 'Engineer', 'Platform', true)).wait();
+    const setEvent = employees.interface.parseLog(setReceipt.logs[0]);
+    assert.equal(setReceipt.logs[0].address, await diamond.getAddress());
+    assert.equal(setEvent.args.id, 1n);
+    assert.equal(setEvent.args.name, 'Alice');
+
+    const alice = await employees.getEmployee(1);
+    assert.equal(alice.id, 1n);
+    assert.equal(alice.name, 'Alice');
+    assert.equal(alice.role, 'Engineer');
+    assert.equal(alice.department, 'Platform');
+    assert.equal(alice.active, true);
+    assert.equal(await employees.employeeCount(), 1n);
+
+    // Updating an existing employee preserves count.
+    await (await employees.setEmployee(1, 'Alice', 'Staff Engineer', 'Platform', true)).wait();
+    assert.equal((await employees.getEmployee(1)).role, 'Staff Engineer');
+    assert.equal(await employees.employeeCount(), 1n);
+
+    // Validation & removal.
+    await assert.rejects(employees.setEmployee.staticCall(0, 'Bob', 'PM', 'Product', true));
+    await assert.rejects(employees.setEmployee.staticCall(2, '', 'PM', 'Product', true));
+    await (await employees.removeEmployee(1)).wait();
+    assert.equal(await employees.employeeCount(), 0n);
+    await assert.rejects(employees.getEmployee.staticCall(1));
+
+    // Existing LibStore storage is untouched.
+    assert.equal(await store.retrieve(), MaxUint256);
   } finally {
     provider.destroy();
     await conn.close();
