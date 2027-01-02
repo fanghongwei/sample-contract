@@ -8,6 +8,7 @@
     "test": "npm run compile && node --test",
     "deploy": "npm run compile && node --env-file=.env scripts/deploy.js",
     "deploy:diamond": "npm run compile && node --env-file=.env scripts/deploy-diamond.js",
+    "deploy:erc2535": "npm run compile && node --env-file=.env scripts/deploy-erc2535.js",
     "store": "node --env-file=.env scripts/store.js",
     "increment": "node --env-file=.env scripts/increment.js",
     "events": "node --env-file=.env scripts/events.js",

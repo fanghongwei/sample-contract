@@ -1,0 +1,50 @@
+{
+  "chainId": 1337,
+  "deployer": "0x05c324Cb0d3c81167aE8f1043675865cCCF73846",
+  "complete": true,
+  "contracts": {
+    "DiamondCutFacet": "0x616a4F16ADa18198E4bEe0Ef89b8459E83ceB62D",
+    "Diamond": "0xaf1E29FF3Cc541F85B184d9a70736576faB1d49f",
+    "DiamondLoupeFacet": "0xa9F02CE56AB91d689F99433f65aB2E6872e148AE",
+    "OwnershipFacet": "0x34bc2915d8B3ADcC3ADb17850E97dEc84423a1Fc",
+    "CounterFacet": "0x8546a0Ae33e2B1ed277f0CB1e3b97a67B1e35065",
+    "DiamondInit": "0x9235af6027854aAa2F055786e2Ba74F7BD596547"
+  },
+  "transactions": [
+    {
+      "label": "DiamondCutFacet",
+      "hash": "0xad3b3c472fa27a6db7689c57a7ee832b663fa4153116949e19e1c01f1b1dcbe9",
+      "blockNumber": 94341
+    },
+    {
+      "label": "Diamond",
+      "hash": "0x3fa5edff48254b1e2b1b617bc21afc472545d1cb4569216a60109d6027d6c9e5",
+      "blockNumber": 94342
+    },
+    {
+      "label": "DiamondLoupeFacet",
+      "hash": "0x5b823491109d4d552a182c9b287f799b530612a9dd2ba55073a65a3ffb8a2397",
+      "blockNumber": 94343
+    },
+    {
+      "label": "OwnershipFacet",
+      "hash": "0xa53c600be0080566d2f8cc512a435c7644e7ef17308650bc60981b872ecd7d63",
+      "blockNumber": 94344
+    },
+    {
+      "label": "CounterFacet",
+      "hash": "0x77b5a7e7b3a0f77f8ca366f19ec48e70856d46049a52c782263f2afc343a36d1",
+      "blockNumber": 94345
+    },
+    {
+      "label": "DiamondInit",
+      "hash": "0x36382ddecb06081243c62e403b96031deae24c7d97ec9a5fa20bddd4f968333d",
+      "blockNumber": 94346
+    },
+    {
+      "label": "diamondCut (add loupe, ownership, counter + init)",
+      "hash": "0xe5d12679a0c6423f05b8dec17f62ad38080472540945d845483ef419102a38c5",
+      "blockNumber": 94347
+    }
+  ]
+}
